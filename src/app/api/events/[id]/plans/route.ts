@@ -3,6 +3,7 @@ import { hasProfile } from "@/lib/auth/profile";
 import { getUserId, profileIncomplete, unauthorized } from "@/lib/auth/session";
 import { getPrisma } from "@/lib/db/prisma";
 import { visibleTo } from "@/lib/running/events/event";
+import { defaultChecklist } from "@/lib/running/plan/checklist";
 import { daysUntil, generatePlan } from "@/lib/running/plan/generate";
 import { readiness } from "@/lib/running/plan/readiness";
 import {
@@ -61,6 +62,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       readinessScore: result.score,
       currentPhase: sessions[0]!.phase,
       sessions: { create: sessions },
+      checklist: { create: defaultChecklist(distance.distanceKm) },
     },
     include: { event: true, sessions: { orderBy: { scheduledDate: "asc" } } },
   });
