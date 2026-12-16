@@ -7,7 +7,15 @@ import { supabaseEnv } from "@/lib/supabase/env";
  * redirect halaman ke /login diputuskan bersama Track UI.
  */
 export async function proxy(request: NextRequest) {
-  let response = NextResponse.next({ request });
+  const response = NextResponse.next({ request });
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  ) {
+    return response;
+  }
+
+  let nextResponse = response;
   const { url, key } = supabaseEnv();
 
   const supabase = createServerClient(url, key, {
@@ -15,15 +23,15 @@ export async function proxy(request: NextRequest) {
       getAll: () => request.cookies.getAll(),
       setAll(cookiesToSet, headers) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        response = NextResponse.next({ request });
-        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-        Object.entries(headers).forEach(([k, v]) => response.headers.set(k, v));
+        nextResponse = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) => nextResponse.cookies.set(name, value, options));
+        Object.entries(headers).forEach(([k, v]) => nextResponse.headers.set(k, v));
       },
     },
   });
 
   await supabase.auth.getClaims();
-  return response;
+  return nextResponse;
 }
 
 export const config = {

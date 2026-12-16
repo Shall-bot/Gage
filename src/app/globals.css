@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --color-bg: #FAF9F6;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F2EFE9;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-ink-caption: #78716C;
+  --color-brand: #D95D39;
+  --color-brand-soft: #FFF1EC;
+  --color-brand-tint: #FFF8F5;
+  --color-optimal: #2D6A4F;
+  --color-optimal-soft: #EAF4EE;
+  --color-border: #DFD9CE;
+  --color-divider: #EFECE6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #EFECE6;
+  color: var(--color-ink);
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile-first PWA frame shell */
+.gage-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--color-bg);
+  overflow-x: hidden;
+  box-shadow: 0 20px 60px rgba(28, 25, 23, 0.08);
+}
+
+.gage-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
+
+.gage-pill-subtle {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-ink);
+  border-radius: 9999px;
+}
+
+.gage-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.gage-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
