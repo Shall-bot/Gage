@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import { DECEMBER_CALENDAR, type WorkoutType } from "@/lib/mock/gage-data";
-import { CameraIcon, WorkoutBadgeIcon } from "../Icons";
+import { WorkoutBadgeIcon } from "../Icons";
+import { LogRunPromoCard } from "../LogRunPromoCard";
 
 interface TrainingScreenProps {
   weeklyKm: number;
   weeklyTargetKm: number;
-  onOpenLogRun: () => void;
+  onOpenLogRun: (mode: "ocr" | "manual") => void;
 }
 
 const WEEKDAYS = ["M", "T", "W", "T", "F", "S", "S"];
@@ -44,38 +45,13 @@ export function TrainingScreen({
           }}
         />
         <div style={{ position: "relative", zIndex: 1, marginTop: "8px", display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "10px" }}>
-            <div>
-              <div style={{ fontSize: "12px", fontWeight: 700, color: "#FDBA74" }}>
-                Mangkunegaran Run · Week 6 of 16
-              </div>
-              <h1 style={{ margin: "2px 0 0", fontSize: "24px", fontWeight: 800, letterSpacing: "-0.02em" }}>
-                Training Calendar
-              </h1>
+          <div>
+            <div style={{ fontSize: "12px", fontWeight: 700, color: "#FDBA74" }}>
+              Mangkunegaran Run · Week 6 of 16
             </div>
-            <button
-              type="button"
-              onClick={onOpenLogRun}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "6px",
-                minHeight: "42px",
-                backgroundColor: "var(--color-brand)",
-                color: "#FFFFFF",
-                border: "1px solid rgba(255,255,255,0.22)",
-                borderRadius: "9999px",
-                padding: "9px 15px",
-                fontSize: "12.5px",
-                fontWeight: 700,
-                cursor: "pointer",
-                flexShrink: 0,
-                boxShadow: "0 8px 20px rgba(217, 93, 57, 0.45)",
-              }}
-            >
-              <CameraIcon size={15} color="#FFFFFF" />
-              <span>+ Log Run</span>
-            </button>
+            <h1 style={{ margin: "2px 0 0", fontSize: "24px", fontWeight: 800, letterSpacing: "-0.02em" }}>
+              Training Calendar
+            </h1>
           </div>
 
           {/* Full-width frosted progress card matching Figma 1:1 */}
@@ -140,63 +116,8 @@ export function TrainingScreen({
           gap: "14px",
         }}
       >
-        {/* Eye-Catching Quick Log Run Banner */}
-        <button
-          type="button"
-          onClick={onOpenLogRun}
-          style={{
-            width: "100%",
-            minHeight: "56px",
-            padding: "11px 14px",
-            borderRadius: "18px",
-            border: "1.5px dashed rgba(217, 93, 57, 0.5)",
-            backgroundColor: "var(--color-brand-tint)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "10px",
-            cursor: "pointer",
-            textAlign: "left",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <div
-              style={{
-                width: "38px",
-                height: "38px",
-                borderRadius: "12px",
-                backgroundColor: "var(--color-brand)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              <CameraIcon size={18} color="#FFFFFF" />
-            </div>
-            <div>
-              <div style={{ fontSize: "13.5px", fontWeight: 800, color: "var(--color-ink)" }}>
-                Finished a run? Log it here
-              </div>
-              <div style={{ fontSize: "11px", color: "var(--color-ink-muted)" }}>
-                Upload watch screenshot (OCR) or enter manually
-              </div>
-            </div>
-          </div>
-          <span
-            style={{
-              backgroundColor: "var(--color-ink)",
-              color: "#FFFFFF",
-              fontSize: "11px",
-              fontWeight: 700,
-              padding: "6px 11px",
-              borderRadius: "9999px",
-              flexShrink: 0,
-            }}
-          >
-            Add
-          </span>
-        </button>
+        {/* Dedicated Log Completed Run Section */}
+        <LogRunPromoCard onOpenLogRun={onOpenLogRun} />
         {/* Strava-style December 2026 Calendar matching Figma 1:1 */}
         <section className="gage-card" style={{ padding: "14px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>

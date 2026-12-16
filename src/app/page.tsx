@@ -102,6 +102,9 @@ export default function GageAppPage() {
           weeklyKm={weeklyKm}
           onNavigate={setActiveTab}
           onOpenBodyInput={() => setActiveSheet("body_profile")}
+          onOpenLogRun={(mode) =>
+            setActiveSheet(mode === "manual" ? "log_run_manual" : "log_run_ocr")
+          }
         />
       )}
 
@@ -116,7 +119,9 @@ export default function GageAppPage() {
         <TrainingScreen
           weeklyKm={weeklyKm}
           weeklyTargetKm={58}
-          onOpenLogRun={() => setActiveSheet("log_run_ocr")}
+          onOpenLogRun={(mode) =>
+            setActiveSheet(mode === "manual" ? "log_run_manual" : "log_run_ocr")
+          }
         />
       )}
 

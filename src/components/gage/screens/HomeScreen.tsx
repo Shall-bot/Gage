@@ -3,6 +3,7 @@
 import React from "react";
 import type { TabId } from "@/lib/mock/gage-data";
 import { WorkoutBadgeIcon } from "../Icons";
+import { LogRunPromoCard } from "../LogRunPromoCard";
 
 interface HomeScreenProps {
   bmi: number;
@@ -13,6 +14,7 @@ interface HomeScreenProps {
   weeklyKm: number;
   onNavigate: (tab: TabId) => void;
   onOpenBodyInput: () => void;
+  onOpenLogRun: (mode: "ocr" | "manual") => void;
 }
 
 export function HomeScreen({
@@ -23,6 +25,7 @@ export function HomeScreen({
   waterL,
   onNavigate,
   onOpenBodyInput,
+  onOpenLogRun,
 }: HomeScreenProps) {
   const fuelPct = Math.min(100, Math.round((consumedKcal / dailyFuelKcal) * 100));
 
@@ -357,6 +360,9 @@ export function HomeScreen({
             </div>
           </button>
         </div>
+
+        {/* Dedicated Log Completed Run Section */}
+        <LogRunPromoCard onOpenLogRun={onOpenLogRun} />
       </div>
     </div>
   );
