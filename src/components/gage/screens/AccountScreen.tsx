@@ -66,10 +66,11 @@ export function AccountScreen({
 
   return (
     <div style={{ paddingBottom: "98px" }}>
-      {/* Athlete Passport Hero */}
+      {/* Athlete Passport Hero — 1:1 Figma Variasi B */}
       <section
         style={{
           position: "relative",
+          minHeight: "212px",
           padding: "20px 18px 28px",
           backgroundImage: "url(/images/borobudur_campaign.png)",
           backgroundSize: "cover",
@@ -83,12 +84,12 @@ export function AccountScreen({
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(180deg, rgba(18,15,13,0.48) 0%, rgba(18,15,13,0.68) 45%, rgba(18,15,13,0.90) 80%, rgba(18,15,13,0.97) 100%)",
+              "linear-gradient(180deg, rgba(18,15,13,0.38) 0%, rgba(18,15,13,0.56) 44%, rgba(18,15,13,0.84) 80%, rgba(18,15,13,0.95) 100%)",
           }}
         />
 
         <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", gap: "14px", marginTop: "6px" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
               <img
                 src="/images/haidar_avatar.jpg"
@@ -124,26 +125,54 @@ export function AccountScreen({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onOpenBodyInput}
-              style={{
-                minHeight: "40px",
-                backgroundColor: "rgba(255,255,255,0.16)",
-                border: "1px solid rgba(255,255,255,0.28)",
-                color: "#FFFFFF",
-                borderRadius: "9999px",
-                padding: "8px 15px",
-                fontSize: "12px",
-                fontWeight: 600,
-                cursor: "pointer",
-              }}
-            >
-              Body
-            </button>
+            <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }}>
+              <button
+                type="button"
+                onClick={onOpenBodyInput}
+                style={{
+                  minHeight: "38px",
+                  backgroundColor: "rgba(255,255,255,0.16)",
+                  backdropFilter: "blur(8px)",
+                  border: "1px solid rgba(255,255,255,0.28)",
+                  color: "#FFFFFF",
+                  borderRadius: "9999px",
+                  padding: "7px 13px",
+                  fontSize: "12px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Body
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setExportNotice("Metric (km, kg, kcal) · 07:00 fuel alert active");
+                  setTimeout(() => setExportNotice(null), 2600);
+                }}
+                aria-label="Units and alert settings"
+                style={{
+                  width: "38px",
+                  height: "38px",
+                  borderRadius: "9999px",
+                  backgroundColor: "rgba(255,255,255,0.16)",
+                  backdropFilter: "blur(8px)",
+                  border: "1px solid rgba(255,255,255,0.28)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer",
+                }}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="3" stroke="#FFFFFF" strokeWidth="2" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="#FFFFFF" strokeWidth="1.8" />
+                </svg>
+              </button>
+            </div>
           </div>
 
-          {/* Personal Bests Strip */}
+          {/* Personal Bests Strip — Translucent Frosted Glass */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "8px" }}>
             {[
               { val: "22:18", lbl: "5K Personal Best", accent: "#FFFFFF" },
@@ -153,8 +182,10 @@ export function AccountScreen({
               <div
                 key={pb.lbl}
                 style={{
-                  backgroundColor: "rgba(28, 25, 23, 0.56)",
-                  border: "1px solid rgba(255, 255, 255, 0.16)",
+                  backgroundColor: "rgba(255, 255, 255, 0.12)",
+                  backdropFilter: "blur(10px)",
+                  WebkitBackdropFilter: "blur(10px)",
+                  border: "1px solid rgba(255, 255, 255, 0.20)",
                   borderRadius: "14px",
                   padding: "8px 10px",
                 }}
@@ -162,7 +193,7 @@ export function AccountScreen({
                 <div className="tabular-nums" style={{ fontSize: "15px", fontWeight: 700, color: pb.accent }}>
                   {pb.val}
                 </div>
-                <div style={{ fontSize: "10px", color: "#D6D3D1" }}>{pb.lbl}</div>
+                <div style={{ fontSize: "10px", color: "#E7E5E4" }}>{pb.lbl}</div>
               </div>
             ))}
           </div>
