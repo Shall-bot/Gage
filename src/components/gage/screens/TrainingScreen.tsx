@@ -54,12 +54,13 @@ export function TrainingScreen({
             </h1>
           </div>
 
-          {/* Full-width frosted progress card matching Figma 1:1 */}
+          {/* Full-width translucent frosted glass progress card */}
           <div
             style={{
-              backgroundColor: "rgba(28, 25, 23, 0.56)",
-              backdropFilter: "blur(10px)",
-              border: "1px solid rgba(255, 255, 255, 0.20)",
+              backgroundColor: "rgba(255, 255, 255, 0.14)",
+              backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
+              border: "1px solid rgba(255, 255, 255, 0.24)",
               borderRadius: "16px",
               padding: "12px 14px",
               display: "flex",
