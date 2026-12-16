@@ -23,3 +23,9 @@ Thumbs.db
 *.log
 npm-debug.log*
 coverage/
+
+# Prisma client hasil generate
+src/generated/
+next-env.d.ts
+*.tsbuildinfo
+!.env.example
