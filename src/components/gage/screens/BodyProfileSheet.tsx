@@ -60,36 +60,43 @@ export function BodyProfileSheet({
             <button
               type="button"
               onClick={() => setBody((b) => ({ ...b, heightCm: Math.max(130, b.heightCm - 1) }))}
+              aria-label="Decrease height"
               style={{
                 width: "42px",
                 height: "42px",
                 borderRadius: "9999px",
                 border: "none",
                 backgroundColor: "var(--color-surface-subtle)",
-                fontSize: "16px",
-                fontWeight: 800,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 cursor: "pointer",
               }}
             >
-              -
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12H19" stroke="#1C1917" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
             </button>
             <span style={{ fontSize: "11px", color: "var(--color-ink-caption)" }}>Tap to edit</span>
             <button
               type="button"
               onClick={() => setBody((b) => ({ ...b, heightCm: Math.min(220, b.heightCm + 1) }))}
+              aria-label="Increase height"
               style={{
                 width: "42px",
                 height: "42px",
                 borderRadius: "9999px",
                 border: "none",
                 backgroundColor: "var(--color-ink)",
-                color: "#FFFFFF",
-                fontSize: "16px",
-                fontWeight: 800,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 cursor: "pointer",
               }}
             >
-              +
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M12 5V19M5 12H19" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
             </button>
           </div>
         </div>
@@ -104,36 +111,43 @@ export function BodyProfileSheet({
             <button
               type="button"
               onClick={() => setBody((b) => ({ ...b, weightKg: Math.max(35, Number((b.weightKg - 0.5).toFixed(1))) }))}
+              aria-label="Decrease weight"
               style={{
                 width: "42px",
                 height: "42px",
                 borderRadius: "9999px",
                 border: "none",
                 backgroundColor: "var(--color-surface-subtle)",
-                fontSize: "16px",
-                fontWeight: 800,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 cursor: "pointer",
               }}
             >
-              -
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12H19" stroke="#1C1917" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
             </button>
             <span style={{ fontSize: "11px", color: "var(--color-ink-caption)" }}>Tap to edit</span>
             <button
               type="button"
               onClick={() => setBody((b) => ({ ...b, weightKg: Math.min(160, Number((b.weightKg + 0.5).toFixed(1))) }))}
+              aria-label="Increase weight"
               style={{
                 width: "42px",
                 height: "42px",
                 borderRadius: "9999px",
                 border: "none",
                 backgroundColor: "var(--color-ink)",
-                color: "#FFFFFF",
-                fontSize: "16px",
-                fontWeight: 800,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 cursor: "pointer",
               }}
             >
-              +
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M12 5V19M5 12H19" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
             </button>
           </div>
         </div>

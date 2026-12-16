@@ -45,10 +45,6 @@ export function FuelScreen({
   const fPct = Math.max(0, 100 - pPct - cPct);
   const bmiMarkerPct = Math.min(96, Math.max(4, ((bmi - 15) / (30 - 15)) * 100));
 
-  // 3-segment donut stops
-  const pDeg = Math.round((pPct / 100) * 360);
-  const cDeg = pDeg + Math.round((cPct / 100) * 360);
-
   return (
     <div style={{ paddingBottom: "104px" }}>
       {/* Meal Hero Banner matching Figma 1:1 */}
@@ -151,38 +147,74 @@ export function FuelScreen({
             </span>
           </div>
 
-          {/* 3-color Macro Donut + 3 clean horizontal rows */}
+          {/* 3-color Rounded-Cap SVG Macro Donut + 3 clean horizontal rows */}
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-            <div
-              style={{
-                width: "84px",
-                height: "84px",
-                borderRadius: "9999px",
-                background: `conic-gradient(#2D6A4F 0deg ${pDeg}deg, #D95D39 ${pDeg}deg ${cDeg}deg, #D97706 ${cDeg}deg 360deg)`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              <div
-                style={{
-                  width: "64px",
-                  height: "64px",
-                  borderRadius: "9999px",
-                  backgroundColor: "#FFFFFF",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <span className="tabular-nums" style={{ fontSize: "15.5px", fontWeight: 800 }}>
-                  {totals.kcal.toLocaleString()}
-                </span>
-                <span style={{ fontSize: "10px", color: "var(--color-ink-caption)" }}>kcal</span>
-              </div>
-            </div>
+            {(() => {
+              const r = 36;
+              const circ = 2 * Math.PI * r;
+              const gap = 8;
+              const pLen = Math.max(4, (pPct / 100) * circ - gap);
+              const cLen = Math.max(4, (cPct / 100) * circ - gap);
+              const fLen = Math.max(4, (fPct / 100) * circ - gap);
+              const pOff = 0;
+              const cOff = -((pPct / 100) * circ);
+              const fOff = -(((pPct + cPct) / 100) * circ);
+              return (
+                <div style={{ position: "relative", width: "88px", height: "88px", flexShrink: 0 }}>
+                  <svg width="88" height="88" viewBox="0 0 88 88" style={{ transform: "rotate(-90deg)" }}>
+                    <circle cx="44" cy="44" r={r} fill="none" stroke="#EFECE6" strokeWidth="9" />
+                    <circle
+                      cx="44"
+                      cy="44"
+                      r={r}
+                      fill="none"
+                      stroke="#2D6A4F"
+                      strokeWidth="9"
+                      strokeLinecap="round"
+                      strokeDasharray={`${pLen} ${circ}`}
+                      strokeDashoffset={pOff}
+                    />
+                    <circle
+                      cx="44"
+                      cy="44"
+                      r={r}
+                      fill="none"
+                      stroke="#D95D39"
+                      strokeWidth="9"
+                      strokeLinecap="round"
+                      strokeDasharray={`${cLen} ${circ}`}
+                      strokeDashoffset={cOff}
+                    />
+                    <circle
+                      cx="44"
+                      cy="44"
+                      r={r}
+                      fill="none"
+                      stroke="#D97706"
+                      strokeWidth="9"
+                      strokeLinecap="round"
+                      strokeDasharray={`${fLen} ${circ}`}
+                      strokeDashoffset={fOff}
+                    />
+                  </svg>
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <span className="tabular-nums" style={{ fontSize: "15.5px", fontWeight: 800, lineHeight: 1.1 }}>
+                      {totals.kcal.toLocaleString()}
+                    </span>
+                    <span style={{ fontSize: "10px", color: "var(--color-ink-caption)" }}>kcal</span>
+                  </div>
+                </div>
+              );
+            })()}
 
             <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "7px" }}>
               {[
