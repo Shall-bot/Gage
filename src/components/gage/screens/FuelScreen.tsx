@@ -152,13 +152,16 @@ export function FuelScreen({
             {(() => {
               const r = 36;
               const circ = 2 * Math.PI * r;
-              const gap = 8;
-              const pLen = Math.max(4, (pPct / 100) * circ - gap);
-              const cLen = Math.max(4, (cPct / 100) * circ - gap);
-              const fLen = Math.max(4, (fPct / 100) * circ - gap);
-              const pOff = 0;
-              const cOff = -((pPct / 100) * circ);
-              const fOff = -(((pPct + cPct) / 100) * circ);
+              const gap = 15; // 9px rounded caps + 6px clean visual gap
+              const pSlice = (pPct / 100) * circ;
+              const cSlice = (cPct / 100) * circ;
+              const fSlice = (fPct / 100) * circ;
+              const pLen = Math.max(4, pSlice - gap);
+              const cLen = Math.max(4, cSlice - gap);
+              const fLen = Math.max(4, fSlice - gap);
+              const pOff = -(gap / 2);
+              const cOff = -(pSlice + gap / 2);
+              const fOff = -(pSlice + cSlice + gap / 2);
               return (
                 <div style={{ position: "relative", width: "88px", height: "88px", flexShrink: 0 }}>
                   <svg width="88" height="88" viewBox="0 0 88 88" style={{ transform: "rotate(-90deg)" }}>
