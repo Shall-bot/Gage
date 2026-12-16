@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { CameraIcon, EcgIcon, ShoeIcon } from "../Icons";
 
 interface AccountScreenProps {
   bmi: number;
   bmiStatus: string;
   weeklyKm: number;
-  onAddWorkoutKm: (km: number, label: string) => void;
+  lastRunLabel: string;
+  onOpenLogRun: (mode: "ocr" | "manual") => void;
   onOpenBodyInput: () => void;
 }
 
@@ -15,15 +16,11 @@ export function AccountScreen({
   bmi,
   bmiStatus,
   weeklyKm,
-  onAddWorkoutKm,
+  lastRunLabel,
+  onOpenLogRun,
   onOpenBodyInput,
 }: AccountScreenProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [lastImport, setLastImport] = useState("Last: Tempo · 10.0 km · 5:05/km");
-  const [lastTime, setLastTime] = useState("Today 07:12");
   const [checklistDone, setChecklistDone] = useState(4);
-  const [manualOpen, setManualOpen] = useState(false);
-  const [manualKm, setManualKm] = useState("6.5");
   const [exportNotice, setExportNotice] = useState<string | null>(null);
 
   const weeks = [
@@ -34,23 +31,6 @@ export function AccountScreen({
     { w: "W5", km: 52, active: false },
     { w: "W6", km: weeklyKm, active: true },
   ];
-
-  const handleScreenshotPick = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    onAddWorkoutKm(5.0, "OCR Run");
-    setLastImport(`OCR: ${file.name.slice(0, 18)} · +5.0 km`);
-    setLastTime("Just now");
-  };
-
-  const handleManualSave = () => {
-    const parsed = parseFloat(manualKm);
-    if (!Number.isFinite(parsed) || parsed <= 0) return;
-    onAddWorkoutKm(parsed, "Manual Run");
-    setLastImport(`Manual: Easy Run · ${parsed.toFixed(1)} km`);
-    setLastTime("Just now");
-    setManualOpen(false);
-  };
 
   const handleFhirExport = () => {
     const bundle = {
@@ -277,7 +257,7 @@ export function AccountScreen({
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
             <button
               type="button"
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => onOpenLogRun("ocr")}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -313,17 +293,9 @@ export function AccountScreen({
               </div>
             </button>
 
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleScreenshotPick}
-              style={{ display: "none" }}
-            />
-
             <button
               type="button"
-              onClick={() => setManualOpen((v) => !v)}
+              onClick={() => onOpenLogRun("manual")}
               style={{
                 minHeight: "40px",
                 backgroundColor: "var(--color-surface-subtle)",
@@ -340,41 +312,6 @@ export function AccountScreen({
             </button>
           </div>
 
-          {manualOpen && (
-            <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-              <input
-                type="number"
-                step="0.1"
-                value={manualKm}
-                onChange={(e) => setManualKm(e.target.value)}
-                aria-label="Manual run distance in km"
-                style={{
-                  flex: 1,
-                  padding: "7px 10px",
-                  borderRadius: "10px",
-                  border: "1px solid var(--color-border)",
-                  fontSize: "12.5px",
-                }}
-              />
-              <button
-                type="button"
-                onClick={handleManualSave}
-                style={{
-                  backgroundColor: "var(--color-ink)",
-                  color: "#FFFFFF",
-                  border: "none",
-                  borderRadius: "10px",
-                  padding: "8px 12px",
-                  fontSize: "11.5px",
-                  fontWeight: 700,
-                  cursor: "pointer",
-                }}
-              >
-                + Add km
-              </button>
-            </div>
-          )}
-
           <div
             style={{
               backgroundColor: "var(--color-bg)",
@@ -385,8 +322,8 @@ export function AccountScreen({
               fontSize: "11px",
             }}
           >
-            <span className="tabular-nums" style={{ fontWeight: 600 }}>{lastImport}</span>
-            <span style={{ color: "var(--color-ink-caption)" }}>{lastTime}</span>
+            <span className="tabular-nums" style={{ fontWeight: 600 }}>{lastRunLabel}</span>
+            <span style={{ color: "var(--color-ink-caption)" }}>Synced</span>
           </div>
         </section>
 

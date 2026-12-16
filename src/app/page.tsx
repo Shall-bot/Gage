@@ -18,8 +18,9 @@ import { AccountScreen } from "@/components/gage/screens/AccountScreen";
 import { ScanMealSheet } from "@/components/gage/screens/ScanMealSheet";
 import { BodyProfileSheet } from "@/components/gage/screens/BodyProfileSheet";
 import { EventDetailSheet } from "@/components/gage/screens/EventDetailSheet";
+import { LogRunSheet, type LoggedRunPayload } from "@/components/gage/screens/LogRunSheet";
 
-type ActiveSheet = "none" | "scan_meal" | "body_profile";
+type ActiveSheet = "none" | "scan_meal" | "body_profile" | "log_run_ocr" | "log_run_manual";
 
 export default function GageAppPage() {
   const [activeTab, setActiveTab] = useState<TabId>("home");
@@ -27,6 +28,7 @@ export default function GageAppPage() {
   const [detailRace, setDetailRace] = useState<RaceEvent | null>(null);
   const [selectedRaceId, setSelectedRaceId] = useState("mnrn-2027");
   const [weeklyKm, setWeeklyKm] = useState(54.2);
+  const [lastRunLabel, setLastRunLabel] = useState("Last: Tempo · 10.0 km · 5:05/km");
   const [meals, setMeals] = useState<MealEntry[]>(INITIAL_MEALS);
   const [waterCurrentL, setWaterCurrentL] = useState(2.1);
   const [body, setBody] = useState<AthleteBodyState>({
@@ -41,6 +43,13 @@ export default function GageAppPage() {
   const clinical = calculateClinicalMetrics(body);
   const consumedKcal = meals.reduce((sum, m) => sum + m.kcal, 0);
 
+  const handleSaveRun = (run: LoggedRunPayload) => {
+    setWeeklyKm((prev) => Number((prev + run.distanceKm).toFixed(1)));
+    const paceSecTotal = Math.round((run.durationMin * 60) / Math.max(0.1, run.distanceKm));
+    const paceStr = `${Math.floor(paceSecTotal / 60)}:${String(paceSecTotal % 60).padStart(2, "0")}/km`;
+    setLastRunLabel(`Last: ${run.title} · ${run.distanceKm.toFixed(1)} km · ${paceStr}`);
+  };
+
   if (detailRace) {
     return (
       <EventDetailSheet
@@ -48,6 +57,16 @@ export default function GageAppPage() {
         isTargetRace={detailRace.id === selectedRaceId}
         onClose={() => setDetailRace(null)}
         onSetTargetRace={(id) => setSelectedRaceId(id)}
+      />
+    );
+  }
+
+  if (activeSheet === "log_run_ocr" || activeSheet === "log_run_manual") {
+    return (
+      <LogRunSheet
+        initialMode={activeSheet === "log_run_manual" ? "manual" : "ocr"}
+        onClose={() => setActiveSheet("none")}
+        onSaveRun={handleSaveRun}
       />
     );
   }
@@ -94,7 +113,11 @@ export default function GageAppPage() {
       )}
 
       {activeTab === "training" && (
-        <TrainingScreen weeklyKm={weeklyKm} weeklyTargetKm={58} />
+        <TrainingScreen
+          weeklyKm={weeklyKm}
+          weeklyTargetKm={58}
+          onOpenLogRun={() => setActiveSheet("log_run_ocr")}
+        />
       )}
 
       {activeTab === "fuel" && (
@@ -116,7 +139,10 @@ export default function GageAppPage() {
           bmi={clinical.bmi}
           bmiStatus={clinical.bmiStatus}
           weeklyKm={weeklyKm}
-          onAddWorkoutKm={(km) => setWeeklyKm((prev) => Number((prev + km).toFixed(1)))}
+          lastRunLabel={lastRunLabel}
+          onOpenLogRun={(mode) =>
+            setActiveSheet(mode === "manual" ? "log_run_manual" : "log_run_ocr")
+          }
           onOpenBodyInput={() => setActiveSheet("body_profile")}
         />
       )}

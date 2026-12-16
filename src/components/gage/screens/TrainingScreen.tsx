@@ -7,11 +7,16 @@ import { WorkoutBadgeIcon } from "../Icons";
 interface TrainingScreenProps {
   weeklyKm: number;
   weeklyTargetKm: number;
+  onOpenLogRun: () => void;
 }
 
 const WEEKDAYS = ["M", "T", "W", "T", "F", "S", "S"];
 
-export function TrainingScreen({ weeklyKm, weeklyTargetKm }: TrainingScreenProps) {
+export function TrainingScreen({
+  weeklyKm,
+  weeklyTargetKm,
+  onOpenLogRun,
+}: TrainingScreenProps) {
   const [selectedDay, setSelectedDay] = useState<number>(16);
   const pct = Math.min(100, Math.round((weeklyKm / weeklyTargetKm) * 100));
   const activeDayObj = DECEMBER_CALENDAR.find((d) => d.day === selectedDay);
@@ -39,13 +44,33 @@ export function TrainingScreen({ weeklyKm, weeklyTargetKm }: TrainingScreenProps
           }}
         />
         <div style={{ position: "relative", zIndex: 1, marginTop: "8px", display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div>
-            <div style={{ fontSize: "12px", fontWeight: 700, color: "#FDBA74" }}>
-              Mangkunegaran Run · Week 6 of 16
+          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "10px" }}>
+            <div>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "#FDBA74" }}>
+                Mangkunegaran Run · Week 6 of 16
+              </div>
+              <h1 style={{ margin: "2px 0 0", fontSize: "24px", fontWeight: 800, letterSpacing: "-0.02em" }}>
+                Training Calendar
+              </h1>
             </div>
-            <h1 style={{ margin: "2px 0 0", fontSize: "24px", fontWeight: 800, letterSpacing: "-0.02em" }}>
-              Training Calendar
-            </h1>
+            <button
+              type="button"
+              onClick={onOpenLogRun}
+              style={{
+                minHeight: "40px",
+                backgroundColor: "#FFFFFF",
+                color: "#1C1917",
+                border: "none",
+                borderRadius: "9999px",
+                padding: "8px 14px",
+                fontSize: "12px",
+                fontWeight: 700,
+                cursor: "pointer",
+                flexShrink: 0,
+              }}
+            >
+              + Log Run
+            </button>
           </div>
 
           {/* Full-width frosted progress card matching Figma 1:1 */}
