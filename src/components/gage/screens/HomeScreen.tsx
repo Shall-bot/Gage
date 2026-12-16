@@ -21,20 +21,19 @@ export function HomeScreen({
   consumedKcal,
   dailyFuelKcal,
   waterL,
-  weeklyKm,
   onNavigate,
   onOpenBodyInput,
 }: HomeScreenProps) {
   const fuelPct = Math.min(100, Math.round((consumedKcal / dailyFuelKcal) * 100));
 
   return (
-    <div style={{ paddingBottom: "98px" }}>
-      {/* Hero Event Backdrop */}
+    <div style={{ paddingBottom: "104px" }}>
+      {/* Hero Event Backdrop — 1:1 Figma Variasi B */}
       <section
         style={{
           position: "relative",
-          minHeight: "390px",
-          padding: "18px 18px 28px",
+          minHeight: "430px",
+          padding: "20px 18px 34px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -50,11 +49,11 @@ export function HomeScreen({
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(180deg, rgba(18,15,13,0.42) 0%, rgba(18,15,13,0.58) 38%, rgba(18,15,13,0.88) 78%, rgba(18,15,13,0.97) 100%)",
+              "linear-gradient(180deg, rgba(18,15,13,0.34) 0%, rgba(18,15,13,0.48) 38%, rgba(18,15,13,0.88) 78%, rgba(18,15,13,0.98) 100%)",
           }}
         />
 
-        {/* Top Header */}
+        {/* Top Header: Gagé + D-122 · Solo */}
         <header
           style={{
             position: "relative",
@@ -64,86 +63,83 @@ export function HomeScreen({
             justifyContent: "space-between",
           }}
         >
-          <div>
-            <div style={{ fontSize: "22px", fontWeight: 800, letterSpacing: "-0.03em" }}>
-              Gagé
-            </div>
-            <div style={{ fontSize: "12px", color: "#E7E5E4", fontWeight: 500 }}>
-              D-122 · Solo Half Marathon
-            </div>
+          <div style={{ fontSize: "22px", fontWeight: 800, letterSpacing: "-0.03em" }}>
+            Gagé
           </div>
           <button
             type="button"
-            onClick={() => onNavigate("account")}
-            aria-label="Open Haidar Account"
+            onClick={() => onNavigate("events")}
+            className="tabular-nums"
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-              minHeight: "42px",
-              padding: "4px 12px 4px 5px",
+              minHeight: "36px",
+              padding: "6px 12px",
               borderRadius: "9999px",
-              backgroundColor: "rgba(255,255,255,0.16)",
-              border: "1px solid rgba(255,255,255,0.28)",
+              backgroundColor: "rgba(28, 25, 23, 0.56)",
+              backdropFilter: "blur(8px)",
+              border: "1px solid rgba(255,255,255,0.22)",
               color: "#FFFFFF",
+              fontSize: "11.5px",
+              fontWeight: 700,
               cursor: "pointer",
             }}
           >
-            <img
-              src="/images/haidar_avatar.jpg"
-              alt="Haidar"
-              style={{
-                width: "32px",
-                height: "32px",
-                borderRadius: "9999px",
-                objectFit: "cover",
-              }}
-            />
-            <span style={{ fontSize: "12.5px", fontWeight: 600 }}>Haidar</span>
+            D-122 · Solo
           </button>
         </header>
 
-        {/* Center Readiness Ring + Target */}
+        {/* Bottom Hero: Race Title + Readiness Ring */}
         <div
           style={{
             position: "relative",
             zIndex: 1,
             display: "flex",
-            alignItems: "center",
+            alignItems: "flex-end",
             justifyContent: "space-between",
-            marginTop: "24px",
-            marginBottom: "18px",
+            gap: "12px",
           }}
         >
           <div>
-            <div style={{ fontSize: "12px", color: "#FDBA74", fontWeight: 700 }}>
-              Mangkunegaran Run 2027
+            <div style={{ fontSize: "11.5px", color: "#E7E5E4", fontWeight: 500 }}>
+              Apr 18, 2027 · Pura Mangkunegaran
             </div>
             <h1
               style={{
-                margin: "4px 0 6px",
-                fontSize: "26px",
-                lineHeight: 1.15,
+                margin: "4px 0 10px",
+                fontSize: "27px",
+                lineHeight: 1.1,
                 fontWeight: 800,
                 letterSpacing: "-0.02em",
               }}
             >
-              Race Readiness
+              Mangkunegaran
+              <br />
+              Run 2027
             </h1>
-            <p style={{ margin: 0, fontSize: "12.5px", color: "#D6D3D1" }}>
-              HR recovery optimal · Fuel 75% met
-            </p>
+            <span
+              style={{
+                display: "inline-block",
+                backgroundColor: "rgba(28, 25, 23, 0.72)",
+                border: "1px solid rgba(255,255,255,0.18)",
+                borderRadius: "9999px",
+                padding: "5px 11px",
+                fontSize: "11px",
+                fontWeight: 600,
+                color: "#F5F5F4",
+              }}
+            >
+              Half Marathon · Target PB 1:48
+            </span>
           </div>
 
           {/* Readiness Ring */}
           <div
             style={{
               position: "relative",
-              width: "76px",
-              height: "76px",
+              width: "78px",
+              height: "78px",
               borderRadius: "9999px",
               background:
-                "conic-gradient(#D95D39 0deg 302deg, rgba(255,255,255,0.18) 302deg 360deg)",
+                "conic-gradient(#D95D39 0deg 302deg, rgba(255,255,255,0.20) 302deg 360deg)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -152,8 +148,8 @@ export function HomeScreen({
           >
             <div
               style={{
-                width: "62px",
-                height: "62px",
+                width: "64px",
+                height: "64px",
                 borderRadius: "9999px",
                 backgroundColor: "#161311",
                 display: "flex",
@@ -162,48 +158,14 @@ export function HomeScreen({
                 justifyContent: "center",
               }}
             >
-              <span className="tabular-nums" style={{ fontSize: "20px", fontWeight: 800, lineHeight: 1 }}>
+              <span className="tabular-nums" style={{ fontSize: "21px", fontWeight: 800, lineHeight: 1 }}>
                 84
               </span>
-              <span style={{ fontSize: "10px", fontWeight: 600, color: "#86EFAC" }}>
+              <span style={{ fontSize: "10.5px", fontWeight: 600, color: "#86EFAC", marginTop: "2px" }}>
                 Ready
               </span>
             </div>
           </div>
-        </div>
-
-        {/* 3 White Telemetry Pills */}
-        <div
-          style={{
-            position: "relative",
-            zIndex: 1,
-            display: "grid",
-            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-            gap: "8px",
-          }}
-        >
-          {[
-            { val: "5:12/km", lbl: "Avg Pace" },
-            { val: "154 bpm", lbl: "Avg HR" },
-            { val: `${weeklyKm.toFixed(1)} km`, lbl: "Weekly Vol" },
-          ].map((stat) => (
-            <div
-              key={stat.lbl}
-              style={{
-                backgroundColor: "#FFFFFF",
-                color: "var(--color-ink)",
-                borderRadius: "14px",
-                padding: "10px 11px",
-              }}
-            >
-              <div className="tabular-nums" style={{ fontSize: "14px", fontWeight: 800 }}>
-                {stat.val}
-              </div>
-              <div style={{ fontSize: "10.5px", color: "var(--color-ink-muted)", fontWeight: 500 }}>
-                {stat.lbl}
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -282,8 +244,8 @@ export function HomeScreen({
           </div>
           <div
             style={{
-              width: "36px",
-              height: "36px",
+              width: "40px",
+              height: "40px",
               borderRadius: "9999px",
               backgroundColor: "var(--color-ink)",
               color: "#FFFFFF",
