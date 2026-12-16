@@ -134,27 +134,51 @@ export function HomeScreen({
             </span>
           </div>
 
-          {/* Readiness Ring */}
+          {/* Readiness Ring — 1:1 Figma SVG */}
           <div
             style={{
               position: "relative",
               width: "78px",
               height: "78px",
               borderRadius: "9999px",
-              background:
-                "conic-gradient(#D95D39 0deg 302deg, rgba(255,255,255,0.20) 302deg 360deg)",
+              backgroundColor: "rgba(28, 25, 23, 0.56)",
+              backdropFilter: "blur(8px)",
+              border: "1px solid rgba(255, 255, 255, 0.16)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               flexShrink: 0,
             }}
           >
+            <svg
+              width="70"
+              height="70"
+              viewBox="0 0 70 70"
+              style={{ position: "absolute", inset: "3px", transform: "rotate(-90deg)" }}
+            >
+              <circle
+                cx="35"
+                cy="35"
+                r="29"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.16)"
+                strokeWidth="4.5"
+              />
+              <circle
+                cx="35"
+                cy="35"
+                r="29"
+                fill="none"
+                stroke="#F4A261"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeDasharray={`${Math.round(0.84 * 2 * Math.PI * 29)} ${Math.round(2 * Math.PI * 29)}`}
+              />
+            </svg>
             <div
               style={{
-                width: "64px",
-                height: "64px",
-                borderRadius: "9999px",
-                backgroundColor: "#161311",
+                position: "relative",
+                zIndex: 1,
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
@@ -164,7 +188,7 @@ export function HomeScreen({
               <span className="tabular-nums" style={{ fontSize: "21px", fontWeight: 800, lineHeight: 1 }}>
                 84
               </span>
-              <span style={{ fontSize: "10.5px", fontWeight: 600, color: "#86EFAC", marginTop: "2px" }}>
+              <span style={{ fontSize: "10.5px", fontWeight: 600, color: "#F4A261", marginTop: "2px" }}>
                 Ready
               </span>
             </div>
