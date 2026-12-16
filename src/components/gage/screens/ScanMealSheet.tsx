@@ -79,12 +79,15 @@ export function ScanMealSheet({ onClose, onSaveMeal }: ScanMealSheetProps) {
               border: "none",
               backgroundColor: "rgba(255,255,255,0.92)",
               color: "#1C1917",
-              fontWeight: 800,
-              fontSize: "20px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
               cursor: "pointer",
             }}
           >
-            ‹
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M15 18L9 12L15 6" stroke="#1C1917" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
           <span
             style={{

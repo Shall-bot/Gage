@@ -34,12 +34,15 @@ export function BodyProfileSheet({
             border: "1px solid var(--color-border)",
             backgroundColor: "var(--color-surface)",
             color: "var(--color-ink)",
-            fontSize: "20px",
-            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
             cursor: "pointer",
           }}
         >
-          ‹
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6" stroke="#1C1917" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
         <div>
           <h1 style={{ margin: 0, fontSize: "19px", fontWeight: 800 }}>Body & Clinical Profile</h1>
