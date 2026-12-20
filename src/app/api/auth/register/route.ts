@@ -11,7 +11,12 @@ export async function POST(request: Request) {
   const { email, password, ...profile } = parsed.data;
 
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({ email, password });
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    // Link konfirmasi bawaan Supabase kembali ke sini (harus ada di Redirect URLs).
+    options: { emailRedirectTo: `${new URL(request.url).origin}/auth/callback` },
+  });
   // Jika konfirmasi email aktif, Supabase mengembalikan user tanpa identities
   // untuk email yang sudah terdaftar; jangan buat profil untuk itu.
   if (error || !data.user || data.user.identities?.length === 0) {
