@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 const TYPES: EmailOtpType[] = ["signup", "email", "recovery", "invite", "magiclink", "email_change"];
 
 /**
+ * Tujuan link di template email KUSTOM (butuh paket Pro). Tanpa itu dipakai /auth/callback.
  * Tujuan link di email konfirmasi Supabase:
  * {{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email
  */
