@@ -1,5 +1,9 @@
 # M4 · Antropometri dewasa
 
+Lihat [panduan Backend B](./backend-b.md) untuk seed, API M4–M6, batas skrining
+dan pengujian. [Target gizi](./nutrition.md) membahas energi latihan, makro,
+hidrasi dan penyesuaian lomba.
+
 Gunakan `calculateAnthropometry` dengan profil akun (`birthDate` berupa YYYY-MM-DD,
 `sex`, `activityLevel`), hasil pengukuran, dan `recordedAt` berupa `Date`.
 Usia dihitung dalam tahun penuh pada hari pengukuran di WIB. Masukan yang tidak
