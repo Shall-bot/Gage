@@ -9,6 +9,8 @@ export const measurementsSchema = z.object({
   waistCm: z.number().min(50).max(150).nullish(),
 });
 
+export const supportedAge = (years: number) => years >= 19 && years <= 78;
+
 export const anthropometrySchema = z.object({
   measurements: measurementsSchema,
   profile: profileSchema.pick({ birthDate: true, sex: true, activityLevel: true }),
@@ -18,7 +20,7 @@ export const anthropometrySchema = z.object({
   sex: profile.sex,
   activityLevel: profile.activityLevel,
   ageYears: ageOn(new Date(profile.birthDate), recordedAt),
-})).refine(({ ageYears }) => ageYears >= 19 && ageYears <= 78, {
+})).refine(({ ageYears }) => supportedAge(ageYears), {
   path: ["profile", "birthDate"],
   message: "Estimasi Mifflin-St Jeor di Gagé hanya tersedia untuk usia 19–78 tahun.",
 });
